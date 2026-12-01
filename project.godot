@@ -19,4 +19,8 @@ config/icon="uid://dbdiskknw1asj"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/manage_user_data/plugin.cfg")
+enabled=PackedStringArray("res://addons/manage_user_data/plugin.cfg", "res://addons/lrd_profiler_debugger/plugin.cfg")
+
+[autoload]
+
+LRDProfilerDebugger="*res://addons/lrd_profiler_debugger/lrd_profiler_debugger.gd"

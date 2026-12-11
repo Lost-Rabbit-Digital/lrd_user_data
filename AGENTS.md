@@ -14,6 +14,8 @@ a right-click menu (including **Delete this…**), Copy Logs, **Zip Selected…*
 | `addons/manage_user_data/plugin.gd` | The `EditorPlugin`: builds the dialog in code, populates the tree, wires buttons (Zip, Restore, Sort, Auto-refresh timer, Clean on Play row and `_build()` hook, right-click menu, Preview pane, Copy Logs), help window |
 | `addons/manage_user_data/user_data_ops.gd` | **All decision logic, editor-free**: deletion planning and removal, Clean on Play patterns, zipping and restoring, preview, sort / state capture / listing signature, context-menu actions, path safety, filters, labels, sizes. Loaded with `preload`, no `class_name` |
 | `addons/manage_user_data/plugin.cfg` | Name, version, `min_godot_version="4.3"` |
+| `addons/manage_user_data/LICENSE` | Copy of the root MIT `LICENSE`, so it travels with the installed addon; keep the two identical |
+| `.gitattributes` | Export rules: the ZIP holds only `addons/manage_user_data/` and `LICENSE` |
 | `tests/test_*.gd` | `extends SceneTree` suites that print `N passed, M failed` and exit non-zero on failure |
 | `tests/run_all.sh` | Parse-checks every addon script, then runs each `tests/test_*.gd` suite |
 | `tests/run_tests.gd` | Not a suite: prints the commands to run each one (keep its list in step with `tests/test_*.gd`) |
@@ -62,3 +64,6 @@ Dependencies only point one way and are all optional, found at runtime by name, 
 - `lrd_platform` depends on none of them.
 
 Never vendor one family add-on inside another's `addons/`: the LRD Addon Manager would index it from two repos.
+The one exception is a dev-only tool for the host project, pinned in `lrd_addons.cfg` (currently `addons/lrd_profiler_debugger/`):
+it is never shipped, because `.gitattributes` export-ignores everything except `addons/manage_user_data/` and `LICENSE`,
+so the Asset Library / GitHub ZIP holds only this plugin. Keep it that way when adding files or addons.

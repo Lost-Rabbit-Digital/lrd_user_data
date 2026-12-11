@@ -4,7 +4,7 @@
 
 A Godot 4 editor plugin for browsing and selectively deleting your project's `user://` directory without leaving the editor.
 
-**Requires Godot 4.3+** · **MIT License** · **Version 2.13.2** ([changelog](CHANGELOG.md))
+**Requires Godot 4.3+** · **MIT License** · **Version 2.14.0** ([changelog](CHANGELOG.md))
 
 [![Godot Asset Library](https://img.shields.io/badge/Godot%20Asset%20Library-Manage%20User%20Data-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org/asset-library/asset/4811)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Y7caBf7gBj)
@@ -25,6 +25,7 @@ A Godot 4 editor plugin for browsing and selectively deleting your project's `us
 - [What's in user://](#whats-in-user)
 - [Contributing](#contributing)
 - [Credits](#credits)
+- [More from Lost Rabbit Digital](#more-from-lost-rabbit-digital)
 
 ---
 
@@ -394,3 +395,12 @@ cd lrd_user_data
 Made by [Lost Rabbit Digital](https://lostrabbit.digital/) · [Discord](https://discord.gg/Y7caBf7gBj)
 
 MIT — see [LICENSE](LICENSE)
+
+---
+
+## More from Lost Rabbit Digital
+
+- [LRD NPC Bundle](https://lost-rabbit-digital.itch.io/lrd-npc-bundle): 3D NPCs that climb, vault, queue and do jobs (Godot 4.7+, paid)
+- [LRD Living World Bundle](https://lost-rabbit-digital.itch.io/lrd-living-world-bundle): 64 km open-world terrain with wildlife (Godot 4.7+, paid)
+- [All our Godot tools on itch.io](https://lost-rabbit-digital.itch.io)
+- [Spud Customs on Steam](https://store.steampowered.com/app/3291880/): our game, made with Godot

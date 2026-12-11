@@ -1,8 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto eol=lf
 
-# Asset Library / GitHub ZIP downloads (git archive) contain only the addon:
-# everything is export-ignored except addons/ (its icons included).
-/**        export-ignore
-/addons    !export-ignore
-/addons/** !export-ignore
+# Asset Library / GitHub ZIP downloads (git archive) contain only this plugin's
+# addon folder (its LICENSE included) and the root LICENSE. Everything else,
+# including dev-only addons vendored for the host project (lrd_profiler_debugger
+# via lrd_addons.cfg), is export-ignored.
+/**                             export-ignore
+/LICENSE                        !export-ignore
+/addons                         !export-ignore
+/addons/manage_user_data        !export-ignore
+/addons/manage_user_data/**     !export-ignore

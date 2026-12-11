@@ -1399,6 +1399,38 @@ func _on_help_pressed() -> void:
 	)
 	links_hbox.add_child(github_btn)
 
+	links_hbox.add_child(VSeparator.new())
+
+	var itch_btn := Button.new()
+	itch_btn.text = "More Godot tools (itch.io)"
+	itch_btn.icon = base.get_theme_icon("ExternalLink", "EditorIcons")
+	itch_btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	itch_btn.tooltip_text = "https://lost-rabbit-digital.itch.io"
+	itch_btn.add_theme_stylebox_override("normal", _make_outline_style.call(0.0))
+	itch_btn.add_theme_stylebox_override("hover", _make_outline_style.call(0.12))
+	itch_btn.add_theme_stylebox_override("pressed", _make_outline_style.call(0.22))
+	itch_btn.add_theme_stylebox_override("focus", _make_outline_style.call(0.0))
+	itch_btn.pressed.connect(func() -> void:
+		OS.shell_open("https://lost-rabbit-digital.itch.io")
+	)
+	links_hbox.add_child(itch_btn)
+
+	links_hbox.add_child(VSeparator.new())
+
+	var steam_btn := Button.new()
+	steam_btn.text = "Our games (Steam)"
+	steam_btn.icon = base.get_theme_icon("ExternalLink", "EditorIcons")
+	steam_btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	steam_btn.tooltip_text = "https://store.steampowered.com/app/3291880/ (Spud Customs, made with Godot)"
+	steam_btn.add_theme_stylebox_override("normal", _make_outline_style.call(0.0))
+	steam_btn.add_theme_stylebox_override("hover", _make_outline_style.call(0.12))
+	steam_btn.add_theme_stylebox_override("pressed", _make_outline_style.call(0.22))
+	steam_btn.add_theme_stylebox_override("focus", _make_outline_style.call(0.0))
+	steam_btn.pressed.connect(func() -> void:
+		OS.shell_open("https://store.steampowered.com/app/3291880/")
+	)
+	links_hbox.add_child(steam_btn)
+
 	var links_margin := MarginContainer.new()
 	links_margin.add_theme_constant_override("margin_left", 8)
 	links_margin.add_theme_constant_override("margin_right", 8)

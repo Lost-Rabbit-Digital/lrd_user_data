@@ -4,6 +4,13 @@ Notable changes to Manage User Data. Earlier versions are in the git history and
 
 ## [Unreleased]
 
+## [2.14.0] (2026-12-11)
+
+- **Help window: two more links**, in the same style as the others: **More Godot tools (itch.io)** and **Our games (Steam)** (Spud Customs, made with Godot). Editor-only, like the rest of the plugin.
+- **The download holds only this plugin.** The Asset Library / GitHub ZIP used to include every folder under `addons/`, so the dev-only `lrd_profiler_debugger` came along; `.gitattributes` now exports only `addons/manage_user_data/` and `LICENSE`.
+- The MIT `LICENSE` now also ships inside `addons/manage_user_data/`, so it stays with the code after install.
+- The repository is now `Lost-Rabbit-Digital/lrd_user_data` (the old `manage_user_data_plugin` URL redirects). README gained a "More from Lost Rabbit Digital" section.
+
 ## [2.13.2] (2026-11-22)
 
 - **Zip Selected no longer adds a partial copy of the zip being written on Windows and macOS.** The output path was compared with the sources case-sensitively, so zipping to `Snapshot.zip` while `snapshot.zip` was selected archived the file as it was being rewritten. Both Zip Selected and Restore Zip now compare case-insensitively on those systems (`UserDataOps.case_insensitive_paths`: -1 detects the OS, 0 / 1 force it for tests).

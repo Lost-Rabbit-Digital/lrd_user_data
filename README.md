@@ -117,10 +117,11 @@ The plugin extends `EditorPlugin` and provides utility methods for managing `use
 #### `show_confirmation_dialog() → void`
 Opens the main plugin dialog. Scans `user://` and builds the file tree.
 
+Open it with the toolbar button. Godot has no API for getting another plugin's instance by name, so to script `user://` work from your own tool, call the static helpers instead:
+
 ```gdscript
-# Typically called via toolbar button, but can be invoked programmatically:
-var plugin = EditorInterface.get_editor_plugin("Manage User Data")
-plugin.show_confirmation_dialog()
+const UserDataOps := preload("res://addons/manage_user_data/user_data_ops.gd")
+print(UserDataOps.is_safe_target("user://saves/slot1.save"))
 ```
 
 #### `populate_tree(parent_item: TreeItem, path: String) → void`

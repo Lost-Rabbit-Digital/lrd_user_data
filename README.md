@@ -373,6 +373,8 @@ Contributions are welcome! Here's how to get started:
 
 Coding agents: read [`AGENTS.md`](AGENTS.md) first (layout, commands, deletion-safety rules).
 
+Using a coding agent in your own project? [`addons/manage_user_data/SKILL.md`](addons/manage_user_data/SKILL.md) teaches it this addon's API.
+
 ### Development Setup
 
 ```bash

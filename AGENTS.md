@@ -14,6 +14,7 @@ a right-click menu (including **Delete this…**), Copy Logs, **Zip Selected…*
 | `addons/manage_user_data/plugin.gd` | The `EditorPlugin`: builds the dialog in code, populates the tree, wires buttons (Zip, Restore, Sort, Auto-refresh timer, Clean on Play row and `_build()` hook, right-click menu, Preview pane, Copy Logs), help window |
 | `addons/manage_user_data/user_data_ops.gd` | **All decision logic, editor-free**: deletion planning and removal, Clean on Play patterns, zipping and restoring, preview, sort / state capture / listing signature, context-menu actions, path safety, filters, labels, sizes. Loaded with `preload`, no `class_name` |
 | `addons/manage_user_data/plugin.cfg` | Name, version, `min_godot_version="4.3"` |
+| `addons/manage_user_data/SKILL.md` | The agent guide that **ships with the plugin**: how to call the `UserDataOps` helpers headless (clean, delete, zip, restore, preview) and the gotchas. Linked from the README. Keep it in step with `user_data_ops.gd` (see Rules) |
 | `addons/manage_user_data/LICENSE` | Copy of the root MIT `LICENSE`, so it travels with the installed addon; keep the two identical |
 | `.gitattributes` | Export rules: the ZIP holds only `addons/manage_user_data/` and `LICENSE` |
 | `tests/test_*.gd` | `extends SceneTree` suites that print `N passed, M failed` and exit non-zero on failure |
@@ -37,6 +38,7 @@ godot --headless --path . --script res://tests/test_filter_logic.gd   # one suit
 4. **No `class_name` in the addon.** It installs into other people's projects; a global class name could collide. Use `preload`.
 5. **Inspect, don't prescribe.** How a game writes saves is lrd_save's concern, and test-run redirection is lrd_run_log's (see below). This plugin may *recognise* their files (`.bak`, `.tmp`, `.v<N>.bak`, `test_runner/`, `.jsonl`) but must not depend on either.
 6. Filters: add a `FILTER_*` constant and a `FILTER_LABELS` entry in ops (the menu is built from it), a `match` arm in `matches_type`, and tests in `test_filter_logic.gd`. If the filter should match folders by itself, add it to `folder_can_match` in `filter_tree`.
+7. **`addons/manage_user_data/SKILL.md` is part of the product.** It is this repo's agent guide and it installs with the plugin (the export keeps `addons/manage_user_data/**`). When you change a public ops function, a return shape, a Clean on Play pattern rule or a `preview` kind, update its examples in the same change, and run them: a stale example there misleads every project that installed the plugin.
 
 ## Releasing
 
